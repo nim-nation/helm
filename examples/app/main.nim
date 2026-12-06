@@ -23,23 +23,9 @@ import siphon
 import anchor
 import helm
 import breeze
-import loam
+import loam/boot
 
 {.feature: "assumeSync".}
-
-proc loadOrExit(paths: seq[string]): Env =
-  case loadEnv(paths)
-  of Ok(e): result = e
-  of Err(errors):
-    for e in errors: echo "env: ", $e
-    quit 1
-
-proc valueOrExit[T](r: Result[T, EnvError]): T =
-  case r
-  of Ok(v): result = v
-  of Err(e):
-    echo "env: ", $e
-    quit 1
 
 let configEnv = loadOrExit(@[".env"])
 
