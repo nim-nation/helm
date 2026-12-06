@@ -12,7 +12,7 @@ compile() {
   out=$2
   "$nimony" c -o:"$tmp/$out" \
     -p:src -p:../anchor/src -p:../stratus/src -p:../vessel/src -p:../jot/src -p:../glyph/src \
-    -p:../siphon/src -p:../breeze/src -p:../tide/src \
+    -p:../siphon/src -p:../breeze/src -p:../tide/src -p:../loam/src \
     "$src" >/dev/null
 }
 
