@@ -5,3 +5,6 @@ bin/
 *.db-shm
 .DS_Store
 examples/app/session-app
+
+# local environment
+.env

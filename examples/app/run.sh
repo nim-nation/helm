@@ -12,5 +12,6 @@ cd "$root"
   -p:../../../siphon/src \
   -p:../../../breeze/src \
   -p:../../../tide/src \
+  -p:../../../loam/src \
   main.nim
 exec ./session-app

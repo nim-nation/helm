@@ -1,6 +1,7 @@
 ## A session + CSRF example with SQLite.
 ##
 ##   cd helm/examples/app
+##   cp .env.example .env   # opcional: puerto y ANCHOR_COOKIE_KEY
 ##   ./run.sh            # builds and runs on :8099
 ##
 ##   curl -c /tmp/jar -s localhost:8099/          # visits=1
@@ -15,15 +16,32 @@
 ## http://localhost. For a real deployment use productionSessionConfig() and
 ## csrfConfig(...) and serve over HTTPS.
 
-import std/[envvars, strutils, syncio, times]
+import std/[syncio, times, result]
 import vessel
 import stratus
 import siphon
 import anchor
 import helm
 import breeze
+import loam
 
 {.feature: "assumeSync".}
+
+proc loadOrExit(paths: seq[string]): Env =
+  case loadEnv(paths)
+  of Ok(e): result = e
+  of Err(errors):
+    for e in errors: echo "env: ", $e
+    quit 1
+
+proc valueOrExit[T](r: Result[T, EnvError]): T =
+  case r
+  of Ok(v): result = v
+  of Err(e):
+    echo "env: ", $e
+    quit 1
+
+let configEnv = loadOrExit(@[".env"])
 
 proc devKeys(): CookieKeys =
   let configured = keysFromEnv()
@@ -39,15 +57,6 @@ proc devKeys(): CookieKeys =
       raw.add byte(i + 1)
       inc i
     result = CookieKeys(current: raw, previous: @[])
-
-proc portFromEnv(): uint16 =
-  let s = getEnv("STRATUS_PORT")
-  if s.len == 0:
-    return 8099'u16
-  try:
-    result = uint16(parseInt(s))
-  except:
-    result = 8099'u16
 
 proc home(x: Exchange) {.passive.} =
   let s = sessionOf(x)
@@ -82,7 +91,8 @@ try:
   of Err(e):
     echo "session config: ", e.detail
     quit 1
-  let csrfCfg = developmentCsrfConfig(devKeys(), "http://localhost:" & $portFromEnv())
+  let csrfCfg = developmentCsrfConfig(devKeys(),
+    "http://localhost:" & $configEnv.getPort("STRATUS_PORT", 8099'u16).valueOrExit())
   case validateCsrfConfig(csrfCfg)
   of Ok(_): discard
   of Err(e):
@@ -102,7 +112,7 @@ except:
   quit 1
 
 proc main() {.passive, raises.} =
-  run(app, defaultConfig(portFromEnv()))
+  run(app, defaultConfig(configEnv.getPort("STRATUS_PORT", 8099'u16).valueOrExit()))
 
 try:
   main()
