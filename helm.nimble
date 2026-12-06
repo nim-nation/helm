@@ -1,0 +1,10 @@
+version       = "0.1.0"
+author        = "helm"
+description   = "Server-side sessions for Nimony: store contract, memory store and Stratus middleware"
+license       = "MIT"
+srcDir        = "src"
+
+requires "nim >= 0.6.5"
+requires "anchor >= 0.1.0"
+requires "stratus >= 0.5.0"
+requires "vessel >= 0.1.0"
