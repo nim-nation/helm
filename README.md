@@ -111,6 +111,8 @@ Antes de montar el middleware, validá la configuración:
 - [docs/security.md](docs/security.md)
 - [docs/roadmap.md](docs/roadmap.md) — incluye el adapter Inertia como
   futura revisión.
+- [docs/enhancements/testing.md](docs/enhancements/testing.md) — reloj
+  inyectable y fuzzing del payload (tentativos).
 
 ## Ejemplo
 

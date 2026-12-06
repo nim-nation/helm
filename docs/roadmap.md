@@ -41,3 +41,9 @@ Se documentará en este archivo y en `stratus/docs/composition.md`.
 - Login/logout, guards, roles, principal, PBKDF2: paquete de auth.
 - JWT/JOSE: `sigil` (ya existe aparte).
 - Rate limiting, MFA, OAuth/OIDC, password reset: paquete de auth.
+
+## Testing (mejoras tentativas)
+
+- Reloj inyectable para probar vencimiento idle/absoluto sin `sleep`.
+- Fuzzing determinista de `decodePayload` y del roundtrip del payload.
+- Ver [enhancements/testing.md](enhancements/testing.md).
