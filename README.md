@@ -97,6 +97,7 @@ el pool por lane queda en el roadmap.
 ```sh
 NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./ci/check.sh
 NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./tests/session_integration.sh
+NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./tests/examples_integration.sh
 ```
 
 El integration compila el ejemplo con SQLite, levanta el server y verifica
@@ -114,7 +115,11 @@ Antes de montar el middleware, validá la configuración:
 - [docs/enhancements/testing.md](docs/enhancements/testing.md) — reloj
   inyectable y fuzzing del payload (tentativos).
 
-## Ejemplo
+## Ejemplos
 
-`examples/app/main.nim`: SQLite, sesión, CSRF y curl. Se compila desde
-`examples/app` con `./run.sh`.
+- `examples/app/`: integración completa con SQLite, sesión y CSRF.
+- `examples/memory/`: store en memoria y contador de visitas.
+- `examples/flash/`: flash one-shot a través de un redirect.
+- `examples/lifecycle/`: `regenerate` y `destroy` sin auth.
+
+Cada uno tiene su `run.sh`. Ver [examples/README.md](examples/README.md).

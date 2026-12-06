@@ -42,5 +42,7 @@ if grep -Eq 'stratus|vessel|jot|siphon|breeze' "$tmp/core.nif"; then
   exit 1
 fi
 
+"$root/ci/check_examples.sh"
 "$root/run-tests.sh"
+"$root/tests/examples_integration.sh"
 echo "helm-check: ok"
