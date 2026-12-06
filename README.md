@@ -56,7 +56,33 @@ el pool por lane queda en el roadmap.
 | `get`/`put`/`delete` | string |
 | `getInt`/`putInt`/`getBool`/`putBool` | helpers tipados |
 | `flash`/`takeFlash` | valor one-shot |
+| `takeFlashAll` | consumir todo el flash (para Inertia) |
+| `take` | leer y borrar un dato de sesión |
+| `withInertiaSessions` | llena flash/errores/flags del adapter Inertia |
+| `putErrors`/`flashErrors` | errores de validación para la próxima página |
+| `markClearHistory`/`markEncryptHistory`/`markPreserveFragment` | flags de historial |
 | `regenerate`/`destroy` | rotar ID / borrar sesión |
+
+## Inertia
+
+```nim
+import stratus
+import helm
+
+let ia = withInertiaSessions(inertia(version = "1"))
+let app = stratus(newGraph())
+  .around(withSessions(store, cfg))   # primero: el provider necesita la sesión
+  .around(inertiaMiddleware(ia))
+  .mount("/", routes()...)
+```
+
+`putErrors` escribe `props.errors`; `flash` escribe `page.flash`;
+`markClearHistory`, `markEncryptHistory` y `markPreserveFragment` setean los
+flags de la próxima página. Todo se consume una vez.
+
+El ejemplo completo vive en `stratus/examples/inertia/session`. Límite actual:
+`Session.flash` guarda strings; para un flash con JSON arbitrario usá
+`page.flash` o extendé el payload.
 
 ## Semántica
 
@@ -101,7 +127,8 @@ NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./tests/examples_integra
 ```
 
 El integration compila el ejemplo con SQLite, levanta el server y verifica
-cookie jar, visitas, CSRF y reset.
+cookie jar, visitas, CSRF y reset. `tests/test_inertia.nim` cubre el puente
+Inertia: flash, errores y flags de historial consumidos una sola vez.
 
 ## Documentación
 
@@ -110,8 +137,7 @@ Antes de montar el middleware, validá la configuración:
 
 - [docs/design.md](docs/design.md)
 - [docs/security.md](docs/security.md)
-- [docs/roadmap.md](docs/roadmap.md) — incluye el adapter Inertia como
-  futura revisión.
+- [docs/roadmap.md](docs/roadmap.md) — próximos stores, sesiones y testing.
 - [docs/enhancements/testing.md](docs/enhancements/testing.md) — reloj
   inyectable y fuzzing del payload (tentativos).
 
@@ -123,5 +149,7 @@ Antes de montar el middleware, validá la configuración:
 - `examples/memory/`: store en memoria y contador de visitas.
 - `examples/flash/`: flash one-shot a través de un redirect.
 - `examples/lifecycle/`: `regenerate` y `destroy` sin auth.
+- El ejemplo Inertia con sesiones y flash está en
+  `stratus/examples/inertia/session`.
 
 Cada uno tiene su `run.sh`. Ver [examples/README.md](examples/README.md).

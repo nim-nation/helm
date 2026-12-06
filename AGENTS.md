@@ -26,4 +26,9 @@
   be replaced; document it.
 - SQLite (`breeze/session_store`) stores the payload as a BLOB because the
   binary payload contains NUL bytes; using TEXT truncates at the first NUL.
-- Future Inertia adapter is a documented revision, not part of the core.
+- `helm/inertia` is the Inertia bridge: it fills the adapter's flash,
+  validation-error and history providers from `takeFlashAll`, `take` and the
+  session flags. Mount `withSessions` outermost. The bridge consumes each
+  value once; the page object stays unaware of sessions.
+- `Session.flash` is `Table[string, string]`; flash values are strings. A
+  richer value goes through `page.flash(name, value)` or a payload change.

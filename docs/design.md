@@ -11,6 +11,7 @@ helm/store.nim         SessionStore, SessionRecord, StoreError
 helm/session.nim       Session, SessionConfig, payload, TTL
 helm/memory_store.nim  store en memoria con Lock
 helm/http.nim          withSessions / sessionOf (Stratus + vessel)
+helm/inertia.nim       withInertiaSessions, flash/errors/history providers
 ```
 
 `store`, `session` y `memory_store` compilan sin Stratus. `http` es el único
@@ -121,4 +122,5 @@ let app = stratus(newGraph())
   por usuario.
 - No cifra el payload en el store.
 - No soporta múltiples sesiones por request ni cookie-store stateless.
-- No trae adapter Inertia; es una revisión futura.
+- `helm/inertia` solo mueve strings de flash; un flash con JSON arbitrario
+  pasa por `page.flash` o por extender el payload.

@@ -300,6 +300,30 @@ proc takeFlash*(s: Session; key: string): string =
   else:
     result = ""
 
+proc takeFlashAll*(s: Session): seq[(string, string)] =
+  ## Consume every flash entry, in table order. Used by an adapter that
+  ## renders flash into a page and must not leave it for the next request.
+  result = @[]
+  if not s.attached or s.destroyed:
+    return
+  let snapshot = s.flash
+  for k, v in snapshot:
+    result.add (k, v)
+  if result.len > 0:
+    s.flash.clear()
+    s.dirty = true
+
+proc take*(s: Session; key: string): string =
+  ## Read and remove a session data value. `takeFlash` is the flash variant.
+  if not s.attached or s.destroyed:
+    return ""
+  if s.data.hasKey(key):
+    result = s.data.getOrDefault(key)
+    s.data.del(key)
+    s.dirty = true
+  else:
+    result = ""
+
 proc regenerate*(s: Session) =
   ## Replace the session token, keep the data. The auth package calls this
   ## on login; the old record is deleted when the middleware saves.

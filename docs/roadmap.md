@@ -24,17 +24,19 @@
 - Métricas y auditoría (creadas, renovadas, destruidas, errores de store).
 - Chunked cookies si un proyecto decide meter estado en la cookie.
 
-## Inertia (futura revisión)
+## Inertia (implementado)
 
-No se implementa en este esfuerzo. Cuando se retome:
+`helm/inertia` existe: `withInertiaSessions(ia)` llena los providers de
+flash, errores y flags de historial; `putErrors`/`flashErrors` y los
+`mark*` viven ahí. El contrato está en `stratus/docs/inertia.md`.
 
-- Opción A: módulo opcional `helm/inertia` que convierte `takeFlash` en
-  `page.flash` y documenta el contrato.
-- Opción B: paquete aparte, para no sumar `jot`/Inertia al core.
-- El `auth` prop lo provee el paquete de auth, no helm.
-- `anchor` no necesita adapter Inertia.
+Pendiente en esta línea:
 
-Se documentará en este archivo y en `stratus/docs/composition.md`.
+- flash con JSON arbitrario (hoy `Session.flash` es `Table[string, string]`);
+- reflash explícito cuando una página se convierte en 409 después de consumir
+  flash (caso borde de fragment/external redirect);
+- el `auth` prop lo provee el paquete de auth, no helm; `anchor` no necesita
+  adapter Inertia.
 
 ## Fuera de helm
 
