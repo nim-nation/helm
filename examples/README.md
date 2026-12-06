@@ -18,7 +18,9 @@ NIMONY=$HOME/Development/projects/nimony-src/bin/nimony
 ./examples/app/run.sh         # :8099, SQLite + CSRF
 ```
 
-`STRATUS_PORT` cambia el puerto.
+`STRATUS_PORT` cambia el puerto. `examples/app` también lee un `.env`
+opcional: copiá `examples/app/.env.example` a `examples/app/.env` para fijar
+el puerto o `ANCHOR_COOKIE_KEY` sin exportarlos a mano.
 
 ### Flujo de `flash`
 

@@ -117,7 +117,9 @@ Antes de montar el middleware, validá la configuración:
 
 ## Ejemplos
 
-- `examples/app/`: integración completa con SQLite, sesión y CSRF.
+- `examples/app/`: integración completa con SQLite, sesión y CSRF; lee un
+  `.env` opcional (`cp examples/app/.env.example examples/app/.env`) para el
+  puerto y `ANCHOR_COOKIE_KEY`.
 - `examples/memory/`: store en memoria y contador de visitas.
 - `examples/flash/`: flash one-shot a través de un redirect.
 - `examples/lifecycle/`: `regenerate` y `destroy` sin auth.
