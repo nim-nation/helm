@@ -121,9 +121,9 @@ El ejemplo completo vive en `stratus/examples/inertia/session`. Límite actual:
 ## Tests
 
 ```sh
-NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./ci/check.sh
-NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./tests/session_integration.sh
-NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./tests/examples_integration.sh
+./ci/check.sh
+./tests/session_integration.sh
+./tests/examples_integration.sh
 ```
 
 El integration compila el ejemplo con SQLite, levanta el server y verifica

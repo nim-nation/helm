@@ -10,7 +10,7 @@
 ## Correr
 
 ```sh
-NIMONY=$HOME/Development/projects/nimony-src/bin/nimony
+NIMONY=nimony
 
 ./examples/memory/run.sh      # :18092
 ./examples/flash/run.sh       # :18093
