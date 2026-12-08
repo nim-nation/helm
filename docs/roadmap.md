@@ -42,7 +42,9 @@ Pendiente en esta línea:
 
 - Login/logout, guards, roles, principal, PBKDF2: paquete de auth.
 - JWT/JOSE: `sigil` (ya existe aparte).
-- Rate limiting, MFA, OAuth/OIDC, password reset: paquete de auth.
+- Rate limiting, MFA, OAuth/OIDC, password reset: paquete de auth. El
+  cliente OAuth2 vive en `oath/oauth` + `breeze/oauth`; helm solo aporta
+  sesiones.
 
 ## Testing (mejoras tentativas)
 
