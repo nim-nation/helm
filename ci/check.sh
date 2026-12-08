@@ -15,7 +15,7 @@ discard s
 EOF
 
 cd "$root"
-if ! "$nimony" c -p:src -p:../anchor/src -p:../stratus/src -p:../vessel/src -p:../jot/src -p:../glyph/src \
+if ! "$nimony" c -p:src -p:deps/anchor/src -p:deps/stratus/src -p:deps/vessel/src -p:deps/jot/src -p:deps/glyph/src \
     --depfile:"$tmp/dep.nif" "$tmp/probe.nim" >/dev/null 2>&1; then
   echo "helm-check: FAIL (probe did not compile)"
   exit 1
@@ -32,7 +32,7 @@ import helm/session
 import helm/memory_store
 discard
 EOF
-if ! "$nimony" c -p:src -p:../anchor/src --depfile:"$tmp/core.nif" "$tmp/core.nim" >/dev/null 2>&1; then
+if ! "$nimony" c -p:src -p:deps/anchor/src --depfile:"$tmp/core.nif" "$tmp/core.nim" >/dev/null 2>&1; then
   echo "helm-check: FAIL (core does not compile without Stratus)"
   exit 1
 fi
@@ -43,6 +43,6 @@ if grep -Eq 'stratus|vessel|jot|siphon|breeze' "$tmp/core.nif"; then
 fi
 
 "$root/ci/check_examples.sh"
-"$root/run-tests.sh"
-"$root/tests/examples_integration.sh"
+# Tests live in run-tests.sh, a separate CI job (test stage).
+# Integration: ci/integration.sh (integration job).
 echo "helm-check: ok"

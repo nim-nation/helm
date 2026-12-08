@@ -21,7 +21,7 @@ compile() {
   src=$1
   out=$2
   "$nimony" c -o:"$tmp/$out" \
-    -p:src -p:../anchor/src -p:../stratus/src -p:../vessel/src -p:../jot/src \
+    -p:src -p:deps/anchor/src -p:deps/stratus/src -p:deps/vessel/src -p:deps/jot/src \
     "$src" >/dev/null
 }
 compile examples/memory/main.nim memory

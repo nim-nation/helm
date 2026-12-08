@@ -8,3 +8,4 @@ examples/app/session-app
 
 # local environment
 .env
+deps/

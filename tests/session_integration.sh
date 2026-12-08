@@ -1,5 +1,7 @@
 #!/bin/sh
 # Real server + curl + cookie jar. Exercises the session cookie, the CSRF
+# NOTE: drives examples/app (full-stack demo, moves to nim-nation/examples);
+# not run by helm CI.
 # double-submit and the SQLite store through the example app.
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)

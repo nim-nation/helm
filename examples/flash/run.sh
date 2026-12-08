@@ -5,6 +5,6 @@ nimony=${NIMONY:-nimony}
 cd "$root"
 mkdir -p bin
 "$nimony" c -o:bin/helm-flash \
-  -p:src -p:../anchor/src -p:../stratus/src -p:../vessel/src -p:../jot/src \
+  -p:src -p:deps/anchor/src -p:deps/stratus/src -p:deps/vessel/src -p:deps/jot/src \
   examples/flash/main.nim
 exec ./bin/helm-flash
