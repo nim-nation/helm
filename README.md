@@ -80,7 +80,7 @@ let app = stratus(newGraph())
 `markClearHistory`, `markEncryptHistory` y `markPreserveFragment` setean los
 flags de la próxima página. Todo se consume una vez.
 
-El ejemplo completo vive en `stratus/examples/inertia/session`. Límite actual:
+El ejemplo completo vive en el repo `nim-nation/examples` (`apps/inertia-session`). Límite actual:
 `Session.flash` guarda strings; para un flash con JSON arbitrario usá
 `page.flash` o extendé el payload.
 
@@ -143,13 +143,13 @@ Antes de montar el middleware, validá la configuración:
 
 ## Ejemplos
 
-- `examples/app/`: integración completa con SQLite, sesión y CSRF; lee un
-  `.env` opcional (`cp examples/app/.env.example examples/app/.env`) para el
-  puerto y `ANCHOR_COOKIE_KEY`.
+- La integración completa con SQLite, sesión y CSRF vive en el repo
+  `nim-nation/examples` (`apps/helm-app`, con `loam/boot` y `.env` opcional
+  para el puerto y `ANCHOR_COOKIE_KEY`).
 - `examples/memory/`: store en memoria y contador de visitas.
 - `examples/flash/`: flash one-shot a través de un redirect.
 - `examples/lifecycle/`: `regenerate` y `destroy` sin auth.
-- El ejemplo Inertia con sesiones y flash está en
-  `stratus/examples/inertia/session`.
+- El ejemplo Inertia con sesiones y flash está en el repo
+  `nim-nation/examples` (`apps/inertia-session`).
 
 Cada uno tiene su `run.sh`. Ver [examples/README.md](examples/README.md).

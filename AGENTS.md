@@ -32,9 +32,9 @@
   value once; the page object stays unaware of sessions.
 - `Session.flash` is `Table[string, string]`; flash values are strings. A
   richer value goes through `page.flash(name, value)` or a payload change.
-- `examples/app` imports `loam/boot` for the optional `.env`. loam is
-  example-only and not in `nimony.paths`; `ci/check_examples.sh` and
-  `examples/app/run.sh` pass `-p:../loam/src`.
+- Full-stack demos (sessions+SQLite, pulse live props, Inertia sessions)
+  live in the `nim-nation/examples` repo, not here: this package stays
+  standalone with only its declared deps. `loam` is not a helm dependency.
 - Nimony resolves exported routines attached to an argument's nominal type
   without an import (`doc/language.md`, "Routines attached to argument
   types"). That is spec; non-exported procs stay hidden. Do not report it as

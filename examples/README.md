@@ -2,7 +2,10 @@
 
 | Ejemplo | Qué muestra |
 |---|---|
-| [`app/`](app/main.nim) | integración completa: SQLite, sesión, CSRF y curl |
+La integración completa (SQLite, sesión, CSRF) vive en el repo
+`nim-nation/examples` (`apps/helm-app`); acá quedan solo los ejemplos que
+compilan con las dependencias declaradas de helm.
+
 | [`memory/`](memory/main.nim) | store en memoria y un contador de visitas |
 | [`flash/`](flash/main.nim) | flash one-shot a través de un redirect |
 | [`lifecycle/`](lifecycle/main.nim) | `regenerate` y `destroy` sin auth |
@@ -15,12 +18,9 @@ NIMONY=nimony
 ./examples/memory/run.sh      # :18092
 ./examples/flash/run.sh       # :18093
 ./examples/lifecycle/run.sh   # :18094
-./examples/app/run.sh         # :8099, SQLite + CSRF
 ```
 
-`STRATUS_PORT` cambia el puerto. `examples/app` también lee un `.env`
-opcional: copiá `examples/app/.env.example` a `examples/app/.env` para fijar
-el puerto o `ANCHOR_COOKIE_KEY` sin exportarlos a mano.
+`STRATUS_PORT` cambia el puerto.
 
 ### Flujo de `flash`
 

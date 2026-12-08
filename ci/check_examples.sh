@@ -18,7 +18,7 @@ compile() {
 compile examples/memory/main.nim memory
 compile examples/flash/main.nim flash
 compile examples/lifecycle/main.nim lifecycle
-# examples/app is a full-stack demo (siphon+breeze+loam): it does not
-# compile here; it moves to the nim-nation/examples repo.
+# examples/app was a full-stack demo (siphon+breeze+loam); it lives in
+# the nim-nation/examples repo, not here (helm must stay standalone).
 
 echo "examples: ok"
